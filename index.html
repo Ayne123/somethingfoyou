@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Pink Envelope with Letter</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffb3ba 0%, #ffdfba 50%, #ffffba 100%);
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 223, 186, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 186, 0.3) 0%, transparent 50%);
+            background-size: 200px 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            transition: overflow 0.5s ease;
+        }
+        body.open {
+            overflow: visible;
+        }
+        body::before {
+            content: '💖 🌸 💕';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            font-size: clamp(1.5rem, 2vw, 2rem);
+            opacity: 0.2;
+            animation: float 6s ease-in-out infinite;
+        }
+        body::after {
+            content: '🌹 💌 🌷';
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            font-size: clamp(1.5rem, 2vw, 2rem);
+            opacity: 0.2;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+        }
+        .envelope {
+            position: relative;
+            width: clamp(300px, 90vw, 500px);
+            height: clamp(180px, 55vw, 300px);
+            background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+            cursor: pointer;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            z-index: 2;
+            border: 2px solid #ff69b4;
+        }
+        .envelope::before {
+            /* Modern flat flap */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: clamp(30px, 10vw, 50px);
+            background: linear-gradient(135deg, #ff1493, #ffb6c1);
+            border-radius: 5px 5px 0 0;
+            transition: transform 0.8s ease;
+            z-index: 3;
+        }
+        .envelope.open::before {
+            transform: translateY(calc(-1 * clamp(30px, 10vw, 50px)));
+        }
+        .to-label {
+            position: absolute;
+            bottom: calc(-1 * clamp(30px, 10vw, 50px));
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(14px, 4vw, 18px);
+            color: #ff1493;
+            font-weight: bold;
+            z-index: 4;
+        }
+        .seal {
+            position: absolute;
+            bottom: clamp(15px, 4vw, 20px);
+            right: clamp(15px, 4vw, 20px);
+            width: clamp(30px, 8vw, 40px);
+            height: clamp(30px, 8vw, 40px);
+            background: radial-gradient(circle, #d2691e, #8b4513);
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+            z-index: 3;
+        }
+        .seal::before {
+            content: '🕯️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(16px, 4vw, 20px);
+        }
+        .letter {
+            position: absolute;
+            top: clamp(30px, 10vw, 50px);
+            left: clamp(30px, 8vw, 50px);
+            width: clamp(240px, 74vw, 400px);
+            height: clamp(120px, 35vw, 200px);
+            background: #fff;
+            border-radius: 5px;
+            padding: clamp(20px, 6vw, 30px);
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4), inset 0 0 5px rgba(0,0,0,0.1);
+            font-size: clamp(14px, 4vw, 18px);
+            line-height: 1.7;
+            color: #333;
+            border: 1px solid #ffb6c1;
+            transform: translateY(0);
+            transition: all 1s ease 0.5s;
+            opacity: 0;
+            z-index: 1;
+            text-align: justify;
+            overflow: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><text fill="%23ffb6c1" font-size="20" y="50%">💌</text></svg>') repeat;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        .container.open .letter {
+            width: clamp(300px, 90vw, 90vw);
+            height: clamp(400px, 90vh, 90vh);
+            top: 5vh;
+            left: clamp(2vw, 5vw, 5vw); /* Shifts left on small screens (2vw) for full visibility */
+            transform: translate(0, 0);
+            opacity: 1;
+            z-index: 10;
+            position: fixed;
+            font-size: clamp(18px, 5vw, 24px);
+            padding: clamp(30px, 8vw, 50px);
+            box-shadow: 0 20px 50px rgba(255, 182, 193, 0.6);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            overflow-y: auto;
+        }
+        .close-btn {
+            display: none;
+            position: absolute;
+            top: clamp(10px, 2vw, 20px);
+            right: clamp(10px, 2vw, 20px);
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: clamp(30px, 8vw, 40px);
+            height: clamp(30px, 8vw, 40px);
+            font-size: clamp(16px, 4vw, 20px);
+            cursor: pointer;
+            z-index: 11;
+        }
+        .container.open .close-btn {
+            display: block;
+        }
+        .envelope:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.6);
+        }
+        .header {
+            text-align: right;
+            margin-bottom: 30px;
+            font-size: clamp(12px, 3vw, 16px);
+            color: #ff69b4;
+            font-weight: bold;
+        }
+        .container.open .letter .header {
+            font-size: clamp(16px, 4vw, 20px);
+        }
+        .greeting {
+            font-size: clamp(18px, 5vw, 24px);
+            margin-bottom: 20px;
+            color: #ff1493;
+        }
+        .container.open .letter .greeting {
+            font-size: clamp(24px, 6vw, 32px);
+        }
+        .body {
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #333;
+            max-width: 700px;
+            text-align: center;
+        }
+        .container.open .letter .body {
+            font-size: clamp(20px, 5vw, 28px);
+        }
+        .closing {
+            text-align: center;
+            margin-top: 30px;
+            color: #ff69b4;
+        }
+        .container.open .letter .closing {
+            font-size: clamp(16px, 4vw, 24px);
+        }
+        .signature {
+            margin-top: 20px;
+            font-style: italic;
+            font-size: clamp(16px, 4vw, 22px);
+            color: #d2691e;
+            text-align: center;
+        }
+        .container.open .letter .signature {
+            font-size: clamp(20px, 5vw, 28px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="envelope" id="envelope">
+            <div class="seal"></div>
+        </div>
+        <div class="to-label">To: [Nicole]</div>
+        <div class="letter">
+            <button class="close-btn" id="close-btn">×</button>
+            <div class="header">
+                
+            </div>
+            <div class="greeting">
+                
+            </div>
+            <div class="body">
+                <p>Hey there nicole, Ik this was kinda sudden and unexpected from someone who you've been close with since jhs, I also didn't expect this, I didn't expect na there'll come a day na magugustuhan kita.</p>
+                <p>I know this is wrong, you've told me before na platonic lang tayo, na hindi tayo lalagpas don, you've made it clear sakin, and yet here I am admiring you, having feelings for you, it's ironic isn't and kinda funny at the same time, kasi even though I know yung mga things na ginawa mo sa mga nakausap mo before, yung pag ghost mo and yung pagiging avoidant mo, I still fell for you, I'm sorry for wanting more, I know na I'm not your type I'm not the TDH na you're looking for, I dont know why kung bakit I'm still hoping na there'll be a chance for us, I value our friendship and I dont want it to be ruined dahil sa nagustuhan kita, I know na sira na friendship natin simula nung nagusthan kita, I know it's f'ed up pero this is how I truly feel, If you would give me the chance then I would gladly go sainyo to ask for tita grace's blessing to court you, and if hanggang friends lang talaga I understand, pero dont let this be the reason kaya magiging awkward pag magkasama tayo, baka layuan mo na ako, I'd hate that, I want our closeness to be the same, I dont want it to be wasted, I dont want us to be strangers.</p>
+                <p>Remember the day when I said na among everyone in our friend group ikaw yung pinaka importante sakin? Not the exact words I used but you're the most special among them all, we had so many memories together mygad, can't believe that I'm risking everything here, I want to keep you close, I really do, I think you're aware na gusto kita kaya it's getting awkward na between us pero I want to remove that awkwardness between us, it sucks, kasi before all there is pag magkasama tayo was laughter and random yaps, there's a phrase that's been stuck sakin lately "Loving is more important than being in love" this phrase means so much, but the one that stands out was that choosing the same person you love over and over again, so if I get the chance I would choose you over and over again even when hard time comes.
+                      I have so much more to tell you, how it all started, and how I fell in love with you, AGHHH there's so much in my mind, pero it's all about you aahhahawhadwha.
+                </p><p>probably enough for now, no preassure angel, take your time on thinking it through, no matter what your answer will be, we MUST keep our closeness, I also just want to make things clear kasi ako din yung mahihirapan pag pinatagal ko pa na itago diba, That's all.</p>
+            </div>
+            <div class="closing">
+                <p></p>
+                <div class="signature"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const container = document.getElementById('container');
+        const body = document.body;
+        const closeBtn = document.getElementById('close-btn');
+
+        function toggleOpen() {
+            container.classList.toggle('open');
+            body.classList.toggle('open');
+        }
+
+        envelope.addEventListener('click', toggleOpen);
+        closeBtn.addEventListener('click', toggleOpen);
+    </script>
+</body>
+</html>
